@@ -19,3 +19,23 @@ Genetic Algorithm for University TimeTable Problem
  - `git push/pull`: pushes changes/pulls changes between local and remote.
 
  Check out [atlassian's git cheatsheet](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwjY9qjGkKiBAxULXaQEHUUzCaYQFnoECBgQAQ&url=https%3A%2F%2Fwww.atlassian.com%2Fdam%2Fjcr%3A8132028b-024f-4b6b-953e-e68fcce0c5fa%2Fatlassian-git-cheatsheet.pdf&usg=AOvVaw2TdLUeHteS2YU_G9u_-6nP&opi=89978449).
+
+## Conda
+
+I've installed anaconda. It's a tool that may be helpful for the future. The key benefit of this tool is that it helps keeping track of libraries and installed packages, and manage python `virtual environments`, so to avoid the classic "but it worked on my pc" situation. Documenting here just in case:
+
+Always good to have some [cheat sheet](https://docs.conda.io/projects/conda/en/4.6.0/_downloads/52a95608c49671267e40c689e0bc00ca/conda-cheatsheet.pdf).
+
+### Instalation
+
+1. Downloaded installer's binaries and `sha256sum` from [this link](https://github.com/conda-forge/miniforge/).
+2. Checked `sha` and `chmod` the `.sh` file.
+3. Run it.
+4. Added `source "${HOME}/mambaforge/etc/profile.d/conda.sh"` to my `.bashrc` file.
+5. Added some default packages for envs in `mambaforge/.condarc`.
+
+Some commands:
+- `conda info` or `conda --version`.
+- `conda update conda` to update itself.
+- `conda create --name myenv` to create a virtual env, or create from file using `conda env create --file myenv.yml`.
+- export env using `conda env export > myenv.yml`
