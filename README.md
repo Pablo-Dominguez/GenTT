@@ -15,7 +15,7 @@ Genetic Algorithm for University TimeTable Problem
  - `git checkout branch_name`: switches from current branch to `branch_name`.
  - `git checkout -b new_branch`: from the current branch, creates branch names `new_branch` and switches to it. You can test out for example creating a dummy branch, making some changes on it and switching back to source branch. The changes/new files should not be present on source branch, and you should be able to see them again if you switch back to the _changes_ branch.
  - `git add file_name`: git starts tracking changes in `file_name`.
- - `git commit`: makes a _checkpoint_ in your current branch.
+ - `git commit -m "my comment"`: makes a _checkpoint_ in your current branch.
  - `git push/pull`: pushes changes/pulls changes between local and remote.
 
  Check out [atlassian's git cheatsheet](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwjY9qjGkKiBAxULXaQEHUUzCaYQFnoECBgQAQ&url=https%3A%2F%2Fwww.atlassian.com%2Fdam%2Fjcr%3A8132028b-024f-4b6b-953e-e68fcce0c5fa%2Fatlassian-git-cheatsheet.pdf&usg=AOvVaw2TdLUeHteS2YU_G9u_-6nP&opi=89978449).
@@ -39,3 +39,29 @@ Some commands:
 - `conda update conda` to update itself.
 - `conda create --name myenv` to create a virtual env, or create from file using `conda env create --file myenv.yml`.
 - export env using `conda env export > myenv.yml`
+
+## Optimizers
+
+> [!WARNING]  
+> This section is under construction. 
+
+
+Here we document the different optimizers/solvers used in this project.
+
+### Gurobi
+
+I have the following lines in my ~./bashrc file. I don't know/remember yet how I installed gurobi.
+
+```{bash}
+# Gurobi variables
+export GUROBI_HOME="/opt/gurobi952/linux64"
+export PATH="${PATH}:${GUROBI_HOME}/bin"
+export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:${GUROBI_HOME}/lib"
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Useful links:
+
+- [License and installation for MacOS](https://www.gurobi.com/documentation/10.0/quickstart_mac/index.html).
+- [Gurobi Pytho API overview](https://www.gurobi.com/documentation/10.0/refman/py_python_api_overview.html).
+- [Gurobi Python API details](https://www.gurobi.com/documentation/10.0/refman/py_python_api_details.html).
