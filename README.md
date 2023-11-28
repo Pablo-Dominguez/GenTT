@@ -65,3 +65,7 @@ Useful links:
 - [License and installation for MacOS](https://www.gurobi.com/documentation/10.0/quickstart_mac/index.html).
 - [Gurobi Pytho API overview](https://www.gurobi.com/documentation/10.0/refman/py_python_api_overview.html).
 - [Gurobi Python API details](https://www.gurobi.com/documentation/10.0/refman/py_python_api_details.html).
+
+#### Gurobi instalation for linux
+
+Over the [gurobi page](https://www.gurobi.com), create an academic account, and download a "Named-User Academic" license. Install with `grbgetkey <key>`
