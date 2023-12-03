@@ -1,0 +1,33 @@
+
+import random
+from typing import List
+from schedule.instructor import Instructor
+from schedule.classroom import Classroom
+from schedule.timeslot import TimeSlot
+from schedule.course import Course
+from schedule.section import Section
+
+class Schedule:
+    def __init__(self,j_instructors: int,k_timeslots: List[int], l_sections: List[int], seed: int = 210):
+        random.seed(seed)
+        # Create a list of Instructor objects
+        # Each Instructor is assigned an ID from 0 to (j_instructors - 1)
+        self.instructors = [Instructor(j) for j in range(j_instructors)]
+
+        # Create a list of Classroom objects
+        # Each Classroom is assigned an ID from 0 to (number of timeslots - 1)
+        self.classrooms = [Classroom(c) for c in range(len(k_timeslots))]
+
+        # Create a list of TimeSlot objects
+        # Each TimeSlot is associated with a Classroom and a specific time
+        # The number of timeslots for each Classroom is determined by k_timeslots
+        self.timeslots = [TimeSlot(t,c) for (c, k) in zip(self.classrooms, k_timeslots) for t in range(k)]
+
+        # Create a list of Course objects
+        # Each Course is assigned an ID from 0 to (number of sections - 1)
+        self.courses = [Course(c) for c in range(len(l_sections))]
+
+        # Create a list of Section objects
+        # Each Section is associated with a Course and a specific section index
+        # The number of sections for each Course is determined by l_sections
+        self.sections = [Section(l, c) for (c, k) in zip(self.courses, l_sections) for l in range(k)]
