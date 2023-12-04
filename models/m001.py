@@ -1,4 +1,5 @@
 
+import os
 from datetime import datetime
 from custom_schedule.schedule import Schedule
 from math import sqrt, ceil
@@ -10,7 +11,7 @@ from gurobipy import GRB
 def model_schedule(schedule: Schedule):
 
     # Create model object
-    model = gp.Model(datetime.now().strftime('%Y-%m-%d')+schedule.uuid)
+    model = gp.Model(datetime.now().strftime('%Y-%m-%d')+'_'+schedule.uuid)
 
     j_values = range(len(schedule.instructors))
     k_values = range(len(schedule.timeslots))
@@ -47,12 +48,11 @@ def execute_model(model):
     This function runs and stores the model for the given instance.
     """
     model.write(f"cached_models/model_{model.ModelName}.lp")
-    model = gp.read(f"cached_models/model_{model.ModelName}.lp")
-    try:
+    if f'model_{model.ModelName}.sol' in os.listdir('cached_models/'):
         model.read(f"cached_models/model_{model.ModelName}.sol")
         print('Model solutions found. Loading...')
-    except:
-        print('Evaluation model...')
+    else:
+        print('Evaluating model...')
         model.optimize()
-        model.write(f"cached_models/model_{model.ModelName}.sol")
+    model.write(f"cached_models/model_{model.ModelName}.sol")
     return(model)
