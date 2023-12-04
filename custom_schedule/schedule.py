@@ -1,5 +1,6 @@
 
 import random
+import uuid
 from typing import List
 from schedule.instructor import Instructor
 from schedule.classroom import Classroom
@@ -10,6 +11,9 @@ from schedule.section import Section
 class Schedule:
     def __init__(self,j_instructors: int,k_timeslots: List[int], l_sections: List[int], seed: int = 210):
         random.seed(seed)
+        # Set schedule unique identifier
+        self.uuid = str(uuid.uuid4())
+        
         # Create a list of Instructor objects
         # Each Instructor is assigned an ID from 0 to (j_instructors - 1)
         self.instructors = [Instructor(j) for j in range(j_instructors)]
