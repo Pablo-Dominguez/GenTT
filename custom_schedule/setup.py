@@ -12,10 +12,10 @@ setuptools.setup(
     description='Testing installation of custom package',
     long_description=long_description,
     long_description_content_type="text/markdown",
-    # url='https://github.com/mike-huls/toolbox',
-    # project_urls = {
-    #     "Bug Tracker": "https://github.com/mike-huls/toolbox/issues"
-    # },
+    url='https://github.com/jbalbas/GenTT',
+    project_urls = {
+        "Bug Tracker": "https://github.com/jbalbas/GenTT/issues"
+    },
     license='MIT',
     packages=['custom_schedule'],
 )

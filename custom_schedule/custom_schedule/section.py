@@ -1,5 +1,5 @@
 
-from schedule.course import Course
+from custom_schedule.course import Course
 
 class Section:
     def __init__(self, section_id: int, course: Course):
