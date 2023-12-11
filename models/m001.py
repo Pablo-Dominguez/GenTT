@@ -1,5 +1,6 @@
 
 import os
+import re
 from datetime import datetime
 from custom_schedule.schedule import Schedule
 from math import sqrt, ceil
@@ -45,14 +46,28 @@ def model_schedule(schedule: Schedule):
 
 def execute_model(model):
     """
-    This function runs and stores the model for the given instance.
+    This function runs and stores the model for the given instance. Loads solutions first if found.
     """
     model.write(f"cached_models/model_{model.ModelName}.lp")
     if f'model_{model.ModelName}.sol' in os.listdir('cached_models/'):
         model.read(f"cached_models/model_{model.ModelName}.sol")
+        model.setParam( 'OutputFlag', False )
         print('Model solutions found. Loading...')
+        # Evaluating model. Loading solutions just makes thing way quicker, but needs to be done anyway.
+        print('Evaluating model...')
+        model.optimize()
+        model.setParam( 'OutputFlag', True )
     else:
         print('Evaluating model...')
         model.optimize()
-    model.write(f"cached_models/model_{model.ModelName}.sol")
-    return(model)
+        model.write(f"cached_models/model_{model.ModelName}.sol")
+
+
+def parse_sols_ind(nz_values):
+    output_list = []
+    for key in nz_values.keys():
+        inds = re.findall(r'\d+', key)
+        inds = [int(x) for x in inds]
+        output_list.append(inds)
+    return output_list
+        

@@ -54,6 +54,10 @@ Created a custom package to import classes. The package can be found in `custom_
 > [!WARNING]  
 > Please note that the `custom_schedule` package needs to be reinstalled after any changes made to it.
 
+#### Tensor representation
+
+[Useful documentation](https://haosdent.gitbooks.io/tensorflow-document/content/api_docs/python/sparse_ops.html) for sparse tensors in tensorflow.
+
 
 
 ## Optimizers
