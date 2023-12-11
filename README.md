@@ -40,6 +40,18 @@ Some commands:
 - `conda create --name myenv` to create a virtual env, or create from file using `conda env create --file myenv.yml`.
 - export env using `conda env export > myenv.yml`
 
+## Packages
+
+### Custom_schedule
+
+Created a custom package to import classes. The package can be found in `custom_schedule/`. The key takeaways are:
+
+- Created an empty `__init__.py` file in `custom_schedule/custom_schedule/` in order to be able to recognize the folder as a package. 
+- Added the classes in separated files. The naming of the classes is important.
+- Created a `custom_schedule/setup.py` for `pip` to use as a source file to build the package.
+- `pip install ./custom_schedule` to install the custom package in the conda environment (needs to be activated).
+
+
 ## Optimizers
 
 > [!WARNING]  
@@ -69,3 +81,7 @@ Useful links:
 #### Gurobi instalation for linux
 
 Over the [gurobi page](https://www.gurobi.com), create an academic account, and download a "Named-User Academic" license. Install with `grbgetkey <key>`
+
+#### Useful commands
+
+- [model.read()](https://www.gurobi.com/documentation/10.0/refman/py_model_read.html): To load model files and model solutions.

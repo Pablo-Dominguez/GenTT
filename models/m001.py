@@ -10,12 +10,12 @@ from gurobipy import GRB
 
 def model_schedule(schedule: Schedule):
 
-    # Create model object
-    model = gp.Model(datetime.now().strftime('%Y-%m-%d')+'_'+schedule.uuid)
-
     j_values = range(len(schedule.instructors))
     k_values = range(len(schedule.timeslots))
     l_values = range(len(schedule.sections))
+
+    # Create model object
+    model = gp.Model(f"{j_values.__len__()}-{k_values.__len__()}-{l_values.__len__()}-{schedule.seed}_{schedule.uuid}")
 
     # Create variables using list comprehensions
     x = model.addVars(list(j_values), list(k_values), list(l_values), vtype = GRB.BINARY , name ="x")

@@ -10,7 +10,10 @@ from custom_schedule.custom_schedule.section import Section
 
 class Schedule:
     def __init__(self,j_instructors: int,k_timeslots: List[int], l_sections: List[int], seed: int = 210):
-        random.seed(seed)
+        
+        # set seed
+        self.seed = seed
+        random.seed(self.seed)
         # Set schedule unique identifier
         self.uuid = str(uuid.uuid4())
         
