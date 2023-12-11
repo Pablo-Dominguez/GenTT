@@ -9,13 +9,17 @@ from custom_schedule.course import Course
 from custom_schedule.section import Section
 
 class Schedule:
+    
+    def random_uuid(self):
+        return uuid.UUID(bytes=bytes(random.getrandbits(8) for _ in range(16)), version=4).hex
+    
     def __init__(self,j_instructors: int,k_timeslots: List[int], l_sections: List[int], seed: int = 210):
         
         # set seed
         self.seed = seed
         random.seed(self.seed)
         # Set schedule unique identifier
-        self.uuid = str(uuid.uuid4())
+        self.uuid = self.random_uuid()
         
         # Create a list of Instructor objects
         # Each Instructor is assigned an ID from 0 to (j_instructors - 1)
@@ -38,3 +42,4 @@ class Schedule:
         # Each Section is associated with a Course and a specific section index
         # The number of sections for each Course is determined by l_sections
         self.sections = [Section(l, c) for (c, k) in zip(self.courses, l_sections) for l in range(k)]
+        
