@@ -51,6 +51,10 @@ Created a custom package to import classes. The package can be found in `custom_
 - Created a `custom_schedule/setup.py` for `pip` to use as a source file to build the package.
 - `pip install ./custom_schedule` to install the custom package in the conda environment (needs to be activated).
 
+> [!WARNING]  
+> Please note that the `custom_schedule` package needs to be reinstalled after any changes made to it.
+
+
 
 ## Optimizers
 

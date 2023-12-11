@@ -2,11 +2,11 @@
 import random
 import uuid
 from typing import List
-from custom_schedule.custom_schedule.instructor import Instructor
-from custom_schedule.custom_schedule.classroom import Classroom
-from custom_schedule.custom_schedule.timeslot import TimeSlot
-from custom_schedule.custom_schedule.course import Course
-from custom_schedule.custom_schedule.section import Section
+from custom_schedule.instructor import Instructor
+from custom_schedule.classroom import Classroom
+from custom_schedule.timeslot import TimeSlot
+from custom_schedule.course import Course
+from custom_schedule.section import Section
 
 class Schedule:
     def __init__(self,j_instructors: int,k_timeslots: List[int], l_sections: List[int], seed: int = 210):

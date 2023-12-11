@@ -1,5 +1,5 @@
 
-from custom_schedule.custom_schedule.classroom import Classroom
+from custom_schedule.classroom import Classroom
 
 
 class TimeSlot: # each classroom have some
