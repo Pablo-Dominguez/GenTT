@@ -56,7 +56,9 @@ Created a custom package to import classes. The package can be found in `custom_
 
 #### Tensor representation
 
-[Useful documentation](https://haosdent.gitbooks.io/tensorflow-document/content/api_docs/python/sparse_ops.html) for sparse tensors in tensorflow.
+- [Useful documentation](https://haosdent.gitbooks.io/tensorflow-document/content/api_docs/python/sparse_ops.html) for sparse tensors in tensorflow.
+- [Useful info](https://www.boristhebrave.com/2021/01/01/compressed-sparse-fibers-explained/) about sparse tensor representation ==> Coordinate list format.
+- [Sparse matrix](https://en.wikipedia.org/wiki/Sparse_matrix): Coordinate Format.
 
 
 

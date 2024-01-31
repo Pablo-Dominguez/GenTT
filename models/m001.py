@@ -60,7 +60,8 @@ def execute_model(model):
     else:
         print('Evaluating model...')
         model.optimize()
-        model.write(f"cached_models/model_{model.ModelName}.sol")
+        if model.status != GRB.INFEASIBLE:
+            model.write(f"cached_models/model_{model.ModelName}.sol")
 
 
 def parse_sols_ind(nz_values):
