@@ -1,22 +1,17 @@
 
 import xml.etree.ElementTree as ET
+from typing import List
 
 
-class Problem:
-    def __init__(self, name, nr_days, nr_weeks, slots_per_day):
-        self.name = name # instance ID
-        self.nr_days = nr_days
-        self.nr_weeks = nr_weeks
-        self.slots_per_day = slots_per_day
-        self.optimization = None
-        self.rooms = []
-        self.courses = []
-        self.distributions = []
-        self.students = []
 
-# class Optimization:
-#     def __init__(self, ...):  # You need to fill in the attributes based on your actual data
-        # Add attributes based on your XML structure
+
+class Optimization: 
+    ### Optimizatio Weights: These are the weights on the total penalty of assigned times, assigned rooms, violated soft distribution constraints, and the number of student conflicts.
+    def __init__(self, time_weight, room_weight, distribution_weight, student_weight):
+        self.time_weight = time_weight
+        self.room_weight = room_weight
+        self.distribution_weight = distribution_weight
+        self.student_weight = student_weight
 
 class Room:
     def __init__(self, room_id, capacity):
@@ -43,7 +38,7 @@ class Subpart:
         self.subpart_id = subpart_id
         self.classes = []
 
-    def add_class(self, class_id, limit, parent=None):
+    def add_class(self, class_id, limit, parent=None): # different groups of a subpart of a config from a course
         self.classes.append({
             'class_id': class_id,
             'limit': limit,
@@ -78,6 +73,49 @@ class Student:
 
     def add_course(self, course_id):
         self.courses.append(course_id)
+
+class Problem:
+    def __init__(self, name, nr_days, nr_weeks, slots_per_day,
+                 optimization: Optimization, rooms: List[Room], courses: List[Course], students: List[Student]): #, distributions
+        self.name = name # instance ID
+        self.nr_days = nr_days
+        self.nr_weeks = nr_weeks
+        self.slots_per_day = slots_per_day
+        self.optimization = None
+        self.rooms = []
+        self.courses = []
+        self.distributions = []
+        self.students = []
+
+
+# Updated parse_problem_instance function
+def parse_problem_instancev4(xml_file_path):
+    tree = ET.parse(xml_file_path)
+    root = tree.getroot()
+
+    # Parse optimization weights
+    optimization_element = root.find('optimization')
+    time_weight = int(optimization_element.attrib['time'])
+    room_weight = int(optimization_element.attrib['room'])
+    distribution_weight = int(optimization_element.attrib['distribution'])
+    student_weight = int(optimization_element.attrib['student'])
+
+    optimization_weights = OptimizationWeights(time_weight, room_weight, distribution_weight, student_weight)
+    problem.optimization = optimization_weights
+
+    # Parse other elements such as rooms, courses, distributions, students
+    # You need to implement parsing logic for each element based on your XML structure
+
+    problem = Problem(
+        name=root.attrib['name'],
+        nr_days=int(root.attrib['nrDays']),
+        nr_weeks=int(root.attrib['nrWeeks']),
+        slots_per_day=int(root.attrib['slotsPerDay'])
+    )
+
+    return problem
+
+
 
 # Updated parse_problem_instance function
 def parse_problem_instancev1(xml_file_path):
@@ -196,3 +234,6 @@ def parse_problem_instancev3(xml_file_path):
     # You need to implement parsing logic for each element based on your XML structure
 
     return problem
+
+
+
