@@ -6,7 +6,7 @@ from typing import List
 
 
 class Optimization: 
-    ### Optimizatio Weights: These are the weights on the total penalty of assigned times, assigned rooms, violated soft distribution constraints, and the number of student conflicts.
+    ### Optimization Weights: These are the weights on the total penalty of assigned times, assigned rooms, violated soft distribution constraints, and the number of student conflicts.
     def __init__(self, time_weight, room_weight, distribution_weight, student_weight):
         self.time_weight = time_weight
         self.room_weight = room_weight
@@ -84,12 +84,12 @@ class Problem:
         self.optimization = None
         self.rooms = []
         self.courses = []
-        self.distributions = []
+        # self.distributions = []
         self.students = []
 
 
 # Updated parse_problem_instance function
-def parse_problem_instancev4(xml_file_path):
+def parse_problem_instance(xml_file_path):
     tree = ET.parse(xml_file_path)
     root = tree.getroot()
 
@@ -100,50 +100,25 @@ def parse_problem_instancev4(xml_file_path):
     distribution_weight = int(optimization_element.attrib['distribution'])
     student_weight = int(optimization_element.attrib['student'])
 
-    optimization_weights = OptimizationWeights(time_weight, room_weight, distribution_weight, student_weight)
-    problem.optimization = optimization_weights
-
-    # Parse other elements such as rooms, courses, distributions, students
-    # You need to implement parsing logic for each element based on your XML structure
-
-    problem = Problem(
-        name=root.attrib['name'],
-        nr_days=int(root.attrib['nrDays']),
-        nr_weeks=int(root.attrib['nrWeeks']),
-        slots_per_day=int(root.attrib['slotsPerDay'])
-    )
-
-    return problem
-
-
-
-# Updated parse_problem_instance function
-def parse_problem_instancev1(xml_file_path):
-    tree = ET.parse(xml_file_path)
-    root = tree.getroot()
-
-    problem = Problem(
-        name=root.attrib['name'],
-        nr_days=int(root.attrib['nrDays']),
-        nr_weeks=int(root.attrib['nrWeeks']),
-        slots_per_day=int(root.attrib['slotsPerDay'])
-    )
+    optimization_weights = Optimization(time_weight, room_weight, distribution_weight, student_weight)
 
     # Parse rooms
+    rooms_list = []
     rooms_element = root.find('rooms')
+    
     for room_element in rooms_element.findall('room'):
         room_id = int(room_element.attrib['id'])
         capacity = int(room_element.attrib['capacity'])
 
         room = Room(room_id, capacity)
 
-        # Parse travel times
+        # Parse travel times -- this fucking needs to be a matrix
         for travel_element in room_element.findall('travel'):
             target_room = int(travel_element.attrib['room'])
             travel_value = int(travel_element.attrib['value'])
             room.add_travel_time(target_room, travel_value)
 
-        # Parse unavailable times
+        # Parse unavailable times -- this does not
         for unavailable_element in room_element.findall('unavailable'):
             days = unavailable_element.attrib['days']
             start = int(unavailable_element.attrib['start'])
@@ -151,28 +126,10 @@ def parse_problem_instancev1(xml_file_path):
             weeks = unavailable_element.attrib['weeks']
 
             room.add_unavailable_time(days, start, length, weeks)
-
-        problem.rooms.append(room)
-
-    # Parse other elements such as optimization, courses, distributions, students
-    # You need to implement parsing logic for each element based on your XML structure
-
-    return problem
-
-
-# Updated parse_problem_instance function
-def parse_problem_instancev2(xml_file_path):
-    tree = ET.parse(xml_file_path)
-    root = tree.getroot()
-
-    problem = Problem(
-        name=root.attrib['name'],
-        nr_days=int(root.attrib['nrDays']),
-        nr_weeks=int(root.attrib['nrWeeks']),
-        slots_per_day=int(root.attrib['slotsPerDay'])
-    )
+        rooms_list.append(room)
 
     # Parse courses
+    courses_list = []
     courses_element = root.find('courses')
     for course_element in courses_element.findall('course'):
         course_id = course_element.attrib['id']
@@ -188,7 +145,7 @@ def parse_problem_instancev2(xml_file_path):
                 subpart_id = subpart_element.attrib['id']
                 subpart = Subpart(subpart_id)
 
-                # Parse classes within the subpart
+                # Parse classes within the subpart -- nowhere close, need to fix this part
                 for class_element in subpart_element.findall('class'):
                     class_id = class_element.attrib['id']
                     limit = int(class_element.attrib['limit'])
@@ -198,26 +155,13 @@ def parse_problem_instancev2(xml_file_path):
                 config.add_subpart(subpart)
 
             course.add_config(config)
-
-        problem.courses.append(course)
-
-    # Parse other elements such as optimization, rooms, distributions, students
-    # You need to implement parsing logic for each element based on your XML structure
-
-    return problem
-
-def parse_problem_instancev3(xml_file_path):
-    tree = ET.parse(xml_file_path)
-    root = tree.getroot()
-
-    problem = Problem(
-        name=root.attrib['name'],
-        nr_days=int(root.attrib['nrDays']),
-        nr_weeks=int(root.attrib['nrWeeks']),
-        slots_per_day=int(root.attrib['slotsPerDay'])
-    )
-
-    # Parse students
+            
+        courses_list.append(course)
+        
+    ## Dist missing -- need?? no!!
+    
+    # Parse Students
+    students_list = []
     students_element = root.find('students')
     for student_element in students_element.findall('student'):
         student_id = int(student_element.attrib['id'])
@@ -228,12 +172,20 @@ def parse_problem_instancev3(xml_file_path):
             course_id = course_element.attrib['id']
             student.add_course(course_id)
 
-        problem.students.append(student)
-
-    # Parse other elements such as optimization, rooms, courses, distributions
+        students_list.append(student)
+        
     # You need to implement parsing logic for each element based on your XML structure
 
+    problem = Problem(
+        name=root.attrib['name'],
+        nr_days=int(root.attrib['nrDays']),
+        nr_weeks=int(root.attrib['nrWeeks']),
+        slots_per_day=int(root.attrib['slotsPerDay']),
+        optimization = optimization_weights,
+        rooms = rooms_list,
+        courses = courses_list,
+        # distributions = 
+        students = students_list,
+    )
+
     return problem
-
-
-
