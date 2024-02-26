@@ -81,11 +81,11 @@ class Problem:
         self.nr_days = nr_days
         self.nr_weeks = nr_weeks
         self.slots_per_day = slots_per_day
-        self.optimization = None
-        self.rooms = []
-        self.courses = []
+        self.optimization = optimization
+        self.rooms = rooms
+        self.courses = courses
         # self.distributions = []
-        self.students = []
+        self.students = students
 
 
 # Updated parse_problem_instance function
@@ -149,7 +149,7 @@ def parse_problem_instance(xml_file_path):
                 for class_element in subpart_element.findall('class'):
                     class_id = class_element.attrib['id']
                     limit = int(class_element.attrib['limit'])
-                    parent = class_element.attrib.get('parent')
+                    parent = class_element.attrib['parent'] if 'parent' in class_element.attrib else None
                     subpart.add_class(class_id, limit, parent)
 
                 config.add_subpart(subpart)
@@ -157,7 +157,8 @@ def parse_problem_instance(xml_file_path):
             course.add_config(config)
             
         courses_list.append(course)
-        
+    
+    print(len(courses_list))
     ## Dist missing -- need?? no!!
     
     # Parse Students
