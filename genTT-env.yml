@@ -1,4 +1,4 @@
-name: genTT-env
+name: gentt-env
 channels:
   - conda-forge
 dependencies:
@@ -67,4 +67,4 @@ dependencies:
   - xz=5.2.6=h166bdaf_0
   - pip:
       - gurobipy==10.0.3
-prefix: /home/pablo/mambaforge/envs/genTT-env
+prefix: /home/pablo/micromamba/envs/gentt-env
