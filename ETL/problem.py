@@ -158,7 +158,7 @@ def parse_problem_instance(xml_file_path):
             
         courses_list.append(course)
     
-    print(len(courses_list))
+    # print(len(courses_list))
     ## Dist missing -- need?? no!!
     
     # Parse Students
