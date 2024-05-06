@@ -24,7 +24,7 @@ class Room:
         self.travel_times[target_room] = travel_value
 
     def add_unavailable_time(self, days, start, length, weeks):
-        # E.g: <!-- not available on Mondays and Tuesdays betwen 8:30 - 10:30, all weeks -->
+        # E.g: <!-- not available on Mondays and Tuesdays betwen 8:30 - 10:30, every week of the semester -->
         # <unavailable days="110000" start="102" length="24" weeks="1111111111111"/> 
         self.unavailable_times.append({
             'days': days,
