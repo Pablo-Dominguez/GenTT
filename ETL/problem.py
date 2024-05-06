@@ -190,3 +190,17 @@ def parse_problem_instance(xml_file_path):
     )
 
     return problem
+
+
+# def count_slots(problem: Problem):
+#     output = []
+
+#     week = {k:problem.slots_per_day for k in range(7)}
+    
+#     for room in problem.rooms:
+#         for un_time in room.unavailable_times:
+#             for 
+
+
+
+#     return output
