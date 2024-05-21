@@ -43,7 +43,7 @@ class Subpart:
             'class_id': class_id,
             'limit': limit,
             'parent': parent
-        })
+        }) # classes can also have a time children, with a length parameter. need to check
 
 class Config:
     def __init__(self, config_id):
