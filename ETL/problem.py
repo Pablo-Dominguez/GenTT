@@ -192,15 +192,9 @@ def parse_problem_instance(xml_file_path):
     return problem
 
 
-# def count_slots(problem: Problem):
-#     output = []
+def count_slots(room: Room, slots_per_day: int):
 
-#     week = {k:problem.slots_per_day for k in range(7)}
+    n_slots = [(slots_per_day - sum([x['length'] for x in room.unavailable_times if x['days'][k]=='1']))//12 for k in range(7)] # one hour long slots
     
-#     for room in problem.rooms:
-#         for un_time in room.unavailable_times:
-#             for 
-
-
-
-#     return output
+    
+    return max(n_slots)
