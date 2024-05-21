@@ -13,7 +13,7 @@ class Schedule:
     def random_uuid(self):
         return uuid.UUID(bytes=bytes(random.getrandbits(8) for _ in range(16)), version=4).hex
     
-    def __init__(self,j_instructors: int,k_timeslots: List[int], l_sections: List[int], seed: int = 210, raw_sections: List[Section]=None):
+    def __init__(self,j_instructors: int,k_timeslots: List[int], l_sections: List[int]=None, seed: int = 210, raw_sections: List[Section]=None):
         
         # set seed
         self.seed = seed
