@@ -14,10 +14,10 @@ class Optimization:
         self.student_weight = student_weight
 
 class TimeSlot:
-    def __init__(self, days: str, start: str, lenght: str, weeks: str, penalty: str = None) -> None:
+    def __init__(self, days: str, start: str, length: str, weeks: str, penalty: str = None) -> None:
         self.days = days
         self.start = start
-        self.lenght = lenght
+        self.length = length
         self.weeks = weeks
         if penalty:
             self.penalty = penalty 
