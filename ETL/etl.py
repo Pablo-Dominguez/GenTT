@@ -19,11 +19,11 @@ def transform_problem_instance(xml_file_path, seed: int = 123):
     random.seed(seed)
     np.random.seed(seed)
     
-    spr_test = parse_problem_instance(xml_file_path=xml_file_path)
+    output_instance = parse_problem_instance(xml_file_path=xml_file_path)
 
     ## Need to load j_instructors, l_sections and k_timeslots
     # variable enconding for class: len(l_sections) == n_courses && len(c_i.sections) = l_sections[i]
-    l_sections = [len([section for config in course.configs for subpart in config.subparts for section in subpart.classes]) for course in spr_test.courses]
+    l_sections = [len([section for config in course.configs for subpart in config.subparts for section in subpart.classes]) for course in output_instance.courses]
 
     ## need to create actual sections and evaluate total credit sum. We then evaluate 1.05 and 1.2 of this sum, and get FT/PT
     # Create a list of Course objects
@@ -44,6 +44,6 @@ def transform_problem_instance(xml_file_path, seed: int = 123):
 
 
     output_schedule = Schedule(total_faculty,
-                            [count_slots(room=room,slots_per_day=spr_test.slots_per_day) for room in spr_test.rooms], 
+                            [count_slots(room=room,slots_per_day=output_instance.slots_per_day) for room in output_instance.rooms], 
                             raw_sections = sections)
-    return output_schedule
+    return output_schedule, output_instance
