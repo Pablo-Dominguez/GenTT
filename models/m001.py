@@ -2,9 +2,9 @@
 import os
 import re
 from datetime import datetime
+from pathlib import Path
 from custom_schedule.schedule import Schedule
 from math import sqrt, ceil
-import pickle
 import numpy as np
 import gurobipy as gp
 from gurobipy import GRB
@@ -14,6 +14,10 @@ def model_schedule(schedule: Schedule):
     j_values = range(len(schedule.instructors))
     k_values = range(len(schedule.timeslots))
     l_values = range(len(schedule.sections))
+
+    if len(l_values) >= len(k_values):
+        print('Warning! More sections that slots found. Trimming sections @ 0.8')
+        l_values = range(int(0.8*len(k_values)))
 
     # Create model object
     model = gp.Model(f"{j_values.__len__()}-{k_values.__len__()}-{l_values.__len__()}-{schedule.seed}_{schedule.uuid}")
@@ -48,6 +52,8 @@ def execute_model(model):
     """
     This function runs and stores the model for the given instance. Loads solutions first if found.
     """
+    if not Path('./cached_models/').exists():
+        Path('./cached_models').mkdir()
     model.write(f"cached_models/model_{model.ModelName}.lp")
     if f'model_{model.ModelName}.sol' in os.listdir('cached_models/'):
         model.read(f"cached_models/model_{model.ModelName}.sol")
