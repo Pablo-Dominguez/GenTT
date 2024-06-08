@@ -46,6 +46,6 @@ class Schedule:
         else: # optionally, can pass it from instantiated classes
 
             self.sections = raw_sections
-            self.courses = [sec.course for sec in self.sections]
+            self.courses = list(set([sec.course for sec in self.sections]))
 
         
