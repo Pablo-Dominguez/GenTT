@@ -2,7 +2,7 @@
 from ETL.etl import transform_problem_instance
 from models.m001 import model_schedule, execute_model
 
-if '__name__' == __name__:
+if '__main__' == __name__:
 
     ## Loading instance
     test_schedule, _ = transform_problem_instance('./ETL/agh-fis-spr17.xml')
