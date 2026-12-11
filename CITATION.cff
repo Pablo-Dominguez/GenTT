@@ -1,0 +1,64 @@
+cff-version: 1.2.0
+message: "If you use this code or its design notes, please cite it as below."
+title: "GenTT: genetic algorithms for the university course timetabling problem"
+abstract: >-
+  Research prototype and design notes for an automated university course timetabling system
+  built on the real-world instances of the International Timetabling Competition 2019
+  (ITC2019). The repository contains an ITC2019 XML parser, an ETL producing a normalised
+  modelling instance, a mixed-integer programming formulation (model 0), and the design —
+  pseudocode and a code draft — of a genetic algorithm with a fix-and-optimise extension.
+type: software
+version: "0.1.0"
+date-released: "2026-12-11"
+license: GPL-3.0-only
+repository-code: "https://github.com/Pablo-Dominguez/GenTT"
+url: "https://github.com/Pablo-Dominguez/GenTT"
+keywords:
+  - university course timetabling
+  - genetic algorithm
+  - mixed-integer programming
+  - ITC2019
+  - scheduling
+authors:
+  - family-names: "Domínguez Balbás"
+    given-names: "Pablo"
+    alias: "Pablo-Dominguez"
+    website: "https://github.com/Pablo-Dominguez"
+  - family-names: "Balbás"
+    given-names: "Jorge"
+    alias: "jbalbas"
+    website: "https://github.com/jbalbas"
+references:
+  - type: article
+    title: "A mixed-integer programming approach for solving university course timetabling problems"
+    authors:
+      - family-names: "Rappos"
+        given-names: "Efstratios"
+      - family-names: "Thiémard"
+        given-names: "Eric"
+      - family-names: "Robert"
+        given-names: "Stephan"
+      - family-names: "Hêche"
+        given-names: "Jean-François"
+    journal: "Journal of Scheduling"
+    volume: 25
+    start: 391
+    end: 404
+    year: 2022
+    doi: "10.1007/s10951-021-00715-5"
+  - type: article
+    title: "Real-world university course timetabling at the International Timetabling Competition 2019"
+    authors:
+      - family-names: "Müller"
+        given-names: "Tomáš"
+      - family-names: "Rudová"
+        given-names: "Hana"
+      - family-names: "Müllerová"
+        given-names: "Zuzana"
+    journal: "Journal of Scheduling"
+    volume: 28
+    issue: 2
+    start: 247
+    end: 267
+    year: 2024
+    doi: "10.1007/s10951-023-00801-w"
