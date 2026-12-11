@@ -163,4 +163,8 @@ cython_debug/
 # Custom ignoring
 .kate_swap.*
 cached_models/
-*.xml
+# ITC2019 instances are data, not noise: *.xml is intentionally NOT ignored,
+# the bundled instance in ETL/ is tracked. Ignore only local solver artifacts:
+*.sol
+*.lp
+exports/
