@@ -1,0 +1,7 @@
+# Dependencies for the parts of this repository that run without a solver:
+# the ITC2019 parser, the ETL, the tests and scripts/describe_instance.py.
+numpy>=1.26
+pytest>=8
+
+# NOT listed on purpose: gurobipy (model 0 needs a commercial/academic licence) and the
+# notebook-only stack (tensorflow, plotly, loguru). See docs/06-limitations.md.
